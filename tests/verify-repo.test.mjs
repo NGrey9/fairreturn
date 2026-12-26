@@ -152,30 +152,45 @@ test('Required OpenSSF, Shopify App, Adversarial Tests, CI & GitHub Pages files 
   execFileSync(process.execPath, ['--check', path.join(DOCS_DIR, 'app.js')], { stdio: 'pipe' });
 });
 
-test('All 4 docs/ HTML pages have balanced tags, zero broken links, and GitHub Pages subpath-safe ./ URLs', () => {
+const STRICT_CSP =
+  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
+
+test('All 4 docs/ HTML pages have Strict CSP, balanced tags, zero broken links, and GitHub Pages subpath-safe ./ URLs', () => {
   const parsedByFile = new Map();
 
   for (const file of HTML_FILES) {
     const html = fs.readFileSync(path.join(DOCS_DIR, file), 'utf8');
     const parsed = inspectHtmlDocument(html, `docs/${file}`);
+    assert.ok(
+      html.includes(`http-equiv="Content-Security-Policy" content="${STRICT_CSP}"`),
+      `docs/${file}: missing exact Strict CSP meta tag`,
+    );
     assert.ok(parsed.ids.has('nav-toggle'), `docs/${file}: missing #nav-toggle`);
     assert.ok(parsed.ids.has('primary-nav'), `docs/${file}: missing #primary-nav`);
     parsedByFile.set(file, parsed);
   }
 
-  // Verify Calculator DOM hooks exist on index.html
+  // Verify v1.1.0 Workbench DOM hooks exist on index.html
   const indexIds = parsedByFile.get('index.html').ids;
   for (const hookId of [
     'retention-calc-form',
     'btn-preset-apparel',
-    'btn-preset-footwear',
-    'btn-preset-outerwear',
+    'btn-preset-electronics',
+    'btn-preset-exchange-first',
     'btn-reset-calc',
     'btn-calculate-retention',
+    'btn-apply-optimal-bonus',
+    'btn-export-json',
+    'btn-export-html',
+    'btn-print-report',
+    'preset-context-note',
+    'input-store-name',
     'input-monthly-orders',
     'input-aov',
     'input-return-rate',
     'input-gross-margin',
+    'input-return-shipping',
+    'input-salvage-rate',
     'input-baseline-retention',
     'input-exchange-share',
     'input-store-credit-share',
@@ -185,9 +200,12 @@ test('All 4 docs/ HTML pages have balanced tags, zero broken links, and GitHub P
     'input-current-tool',
     'calc-verdict',
     'calc-summary',
+    'calc-logistics-summary',
+    'calc-breakeven-note',
+    'calc-optimizer-body',
     'calc-breakdown-body',
   ]) {
-    assert.ok(indexIds.has(hookId), `docs/index.html: missing calculator hook #${hookId}`);
+    assert.ok(indexIds.has(hookId), `docs/index.html: missing v1.1.0 workbench hook #${hookId}`);
   }
 
   const disallowedHosts = new Set([
@@ -350,10 +368,11 @@ test('Repository hygiene: zero local paths, placeholders, unowned domains, fake 
   }
 });
 
-test('docs/app.js Client-Side Return-to-Exchange Margin Calculator computes exact BigInt integer cents and matches core money.ts', async () => {
+test('docs/app.js v1.1.0 Margin Recovery Workbench computes exact BigInt cents, 3 presets, optimal bonus %, and XSS-safe CFO exports', async () => {
   const calc = loadBrowserCalculator();
 
   // 1. Exact BigInt symmetric half-up rounding checks
+  assert.equal(calc.WORKBENCH_VERSION, '1.1.0');
   assert.equal(calc.divideBigIntHalfUp(1n, 2n), 1n);
   assert.equal(calc.divideBigIntHalfUp(-1n, 2n), -1n);
   assert.equal(calc.toCentsBigInt('19.99'), 1999n);
@@ -361,25 +380,56 @@ test('docs/app.js Client-Side Return-to-Exchange Margin Calculator computes exac
   assert.equal(calc.formatCentsBigInt(1234567n), '$12,345.67');
   assert.equal(calc.formatCentsBigInt(-505n), '-$5.05');
 
-  // 2. Default DTC Apparel preset (2500 orders * 18% = 450 RMAs * $120 = $54,000 pool)
+  // 2. Preset 1: DTC Apparel Store (28% Return Rate · Wardrobing Drain)
+  // 2500 * 28% = 700 RMAs * $120 = $84,000 return pool; 35% COGS = $29,400; 72% salvage = $21,168; write-down = $8,232
   const apparel = calc.calculateRetentionModel(calc.PRESETS.apparel);
-  assert.equal(apparel.monthlyRmas, 450n);
-  assert.equal(apparel.totalReturnMerchandiseCents, 5_400_000n);
-  assert.equal(apparel.baselineRetainedRmas, 68n); // 450 * 15% = 67.5 -> 68 half-up
-  assert.equal(apparel.exchangeRmas, 135n); // 450 * 30%
-  assert.equal(apparel.storeCreditRmas, 113n); // 450 * 25% = 112.5 -> 113 half-up
-  assert.equal(apparel.refundRmas, 202n); // 450 - 135 - 113
-  assert.equal(apparel.exchangeUpsellCents, 162_000n); // 135 * $12
-  assert.equal(apparel.storeCreditMerchandiseCents, 1_356_000n); // 113 * $120
-  assert.equal(apparel.bonusCreditFaceValueCents, 135_600n); // 10% strictly on eligible merchandise
-  assert.equal(apparel.bonusCreditCogsCostCents, 47_460n); // 35% COGS * $1,356
-  assert.equal(apparel.restockingFeesRecoveredCents, 242_400n); // 10% of 202 * $120
-  assert.equal(apparel.fairReturnPlanMonthlyCents, 4900n); // Pro Flat ($49/mo) for >150 RMAs
-  assert.equal(apparel.monthlySoftwareSavingsCents, 10_600n); // $155 - $49 = $106
+  assert.equal(apparel.monthlyRmas, 700n);
+  assert.equal(apparel.totalReturnMerchandiseCents, 8_400_000n);
+  assert.equal(apparel.baselineRetainedRmas, 98n); // 700 * 14%
+  assert.equal(apparel.exchangeRmas, 224n); // 700 * 32%
+  assert.equal(apparel.storeCreditRmas, 182n); // 700 * 26%
+  assert.equal(apparel.refundRmas, 294n); // 700 - 224 - 182
+  assert.equal(apparel.totalReturnShippingCents, 1_015_000n); // 700 * $14.50 = $10,150.00
+  assert.equal(apparel.totalReturnedCogsCents, 2_940_000n); // $29,400.00
+  assert.equal(apparel.restockableCogsSalvageCents, 2_116_800n); // $21,168.00
+  assert.equal(apparel.unsalvageableCogsWriteDownCents, 823_200n); // $8,232.00
+  assert.equal(apparel.bonusCreditFaceValueCents, 218_400n); // 10% * 182 * $120
+  assert.equal(apparel.bonusCreditCogsCostCents, 76_440n); // 35% COGS * $2,184
+  assert.equal(apparel.restockingFeesRecoveredCents, 352_800n); // 10% * 294 * $120
+  assert.equal(apparel.fairReturnPlanMonthlyCents, 4900n); // Pro Flat ($49/mo)
+  assert.equal(apparel.monthlySoftwareSavingsCents, 15_000n); // $199 - $49 = $150
   assert.equal(apparel.shareClamped, false);
   assert.ok(apparel.annualNetMarginGainCents > 0n);
 
-  // 3. Clamping when exchange + store credit > 100%
+  // 3. Preset 2: Consumer Electronics ($320 AOV · Restocking vs Store Credit Bonus -> Starter tier <= 150 RMAs)
+  const electronics = calc.calculateRetentionModel(calc.PRESETS.electronics);
+  assert.equal(electronics.monthlyRmas, 119n); // 850 * 14%
+  assert.equal(electronics.aovCents, 32_000n);
+  assert.equal(electronics.fairReturnPlanName, 'Starter ($19/mo)');
+  assert.equal(electronics.fairReturnPlanMonthlyCents, 1900n);
+  assert.equal(electronics.totalReturnShippingCents, 285_600n); // 119 * $24.00
+  assert.ok(electronics.breakEvenBonusCreditBps === 6346n); // (48% - 15%) / 52% = 63.46%
+  assert.ok(electronics.annualNetMarginGainCents > 0n);
+
+  // 4. Preset 3: Optimized Exchange-First Store (45% Exchange Conversion)
+  const exchangeFirst = calc.calculateRetentionModel(calc.PRESETS['exchange-first']);
+  assert.equal(exchangeFirst.monthlyRmas, 360n); // 1800 * 20%
+  assert.equal(exchangeFirst.exchangeRmas, 162n); // 360 * 45%
+  assert.equal(exchangeFirst.storeCreditRmas, 90n); // 360 * 25%
+  assert.equal(exchangeFirst.fairReturnRetentionBps, 7000n); // 70.00%
+  assert.ok(exchangeFirst.annualNetMarginGainCents > 0n);
+
+  // 5. Optimal Bonus Store-Credit % solver differentiates high-margin vs tight-margin profiles
+  const optApparel = calc.recommendOptimalBonusCredit(calc.PRESETS.apparel, apparel);
+  const optElectronics = calc.recommendOptimalBonusCredit(calc.PRESETS.electronics, electronics);
+  assert.equal(optApparel.rows.length, 7);
+  assert.equal(optApparel.rows.filter((r) => r.isOptimal).length, 1);
+  assert.ok(Number(optApparel.recommendedBonusPctStr) > Number(optElectronics.recommendedBonusPctStr));
+  assert.equal(optApparel.recommendedBonusPctStr, '15.0');
+  assert.equal(optElectronics.recommendedBonusPctStr, '12.5');
+  assert.equal(optElectronics.recommendedNetMonthlyMarginCents, 1_104_040n);
+
+  // 6. Clamping when exchange + store credit > 100%
   const clamped = calc.calculateRetentionModel({
     ...calc.PRESETS.apparel,
     exchangeSharePct: '70',
@@ -389,13 +439,25 @@ test('docs/app.js Client-Side Return-to-Exchange Margin Calculator computes exac
   assert.equal(clamped.exchangeRmas + clamped.storeCreditRmas, clamped.monthlyRmas);
   assert.equal(clamped.refundRmas, 0n);
 
-  // 4. Starter tier auto-selection for <= 150 RMAs/month (Outerwear preset: 600 * 16% = 96 RMAs)
-  const outerwear = calc.calculateRetentionModel(calc.PRESETS.outerwear);
-  assert.equal(outerwear.monthlyRmas, 96n);
-  assert.equal(outerwear.fairReturnPlanName, 'Starter ($19/mo)');
-  assert.equal(outerwear.fairReturnPlanMonthlyCents, 1900n);
+  // 7. CFO JSON & Printable HTML export integrity + XSS payload escaping
+  const xssPayload = '<img src=x onerror=window.__xss=1>';
+  const xssInput = { ...calc.PRESETS.apparel, storeName: xssPayload };
+  const xssRes = calc.calculateRetentionModel(xssInput);
+  const xssOpt = calc.recommendOptimalBonusCredit(xssInput, xssRes);
+  const jsonReport = calc.buildCfoJsonReport(xssInput, xssRes, xssOpt, calc.PRESETS.apparel.label);
+  const serializedJson = JSON.stringify(jsonReport);
+  assert.equal(jsonReport.schemaVersion, '1.1.0');
+  assert.equal(jsonReport.zeroFloatDrift, true);
+  assert.ok(serializedJson.includes(jsonReport.summary.netMarginRecoveredAnnualUsd));
 
-  // 5. Cross-verify BigInt rounding parity against compiled dist/core/money.js
+  const printableHtml = calc.buildCfoPrintableHtml(xssInput, xssRes, xssOpt, calc.PRESETS.apparel.label);
+  assert.ok(printableHtml.includes("script-src 'none'"), 'Printable CFO HTML must enforce script-src none CSP');
+  assert.doesNotMatch(printableHtml, /<script\b/i, 'Printable CFO HTML must contain 0 <script> tags');
+  assert.doesNotMatch(printableHtml, /<img\b/i, 'XSS payload must be escaped in printable CFO HTML');
+  assert.ok(printableHtml.includes('&lt;img src=x onerror=window.__xss=1&gt;'), 'Escaped XSS text expected');
+  assert.doesNotMatch(printableHtml, /\bstyle\s*=/i, 'Printable CFO HTML must contain 0 inline style attributes');
+
+  // 8. Cross-verify BigInt rounding parity against compiled dist/core/money.js
   const distMoneyPath = path.join(ROOT, 'dist', 'core', 'money.js');
   if (fs.existsSync(distMoneyPath)) {
     const coreMoney = await import(pathToFileURL(distMoneyPath).href);

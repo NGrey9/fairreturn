@@ -35,12 +35,12 @@ Most Shopify DTC brands lose **30–60%** of refundable merchandise value to cas
 
 ---
 
-## Interactive Revenue Retention Calculator (GitHub Pages)
+## Interactive Margin Recovery & Return Policy Workbench (GitHub Pages v1.1.0)
 
-Try the zero-upload, 100% client-side **Return-to-Exchange & Bonus Store Credit Margin Calculator** at **[https://ngrey9.github.io/fairreturn/](https://ngrey9.github.io/fairreturn/)**:
+Try the zero-upload, 100% client-side **Shopify Margin Recovery & Return Policy Simulator (`v1.1.0`)** at **[https://ngrey9.github.io/fairreturn/](https://ngrey9.github.io/fairreturn/)**:
 
-- Runs exclusively in your browser with **exact `BigInt` integer-cent math** matching `src/core/money.ts`.
-- Models retained revenue, exchange upsell lift, real COGS cost of bonus store credit, restocking fee recovery, and 12-month SaaS savings vs. high-cost return platforms.
+- Runs exclusively in your browser under **Strict CSP** (`connect-src 'none'`) with **exact `BigInt` integer-cent math** matching `src/core/money.ts`.
+- Ships with 3 commercial merchant presets (*DTC Apparel 28% Return / Wardrobing Drain*, *Consumer Electronics $320 AOV*, and *Optimized Exchange-First 45% Exchange Conversion*), **Return Shipping + COGS Salvage Breakdown**, **Recommended Optimal Bonus Store-Credit % Solver**, and **CFO Return Economics Report** export (`.json` and XSS-safe Printable `.html`).
 - Zero external CDNs, zero cookies, zero tracking scripts, zero server uploads.
 
 ---

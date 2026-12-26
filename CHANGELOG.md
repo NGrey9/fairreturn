@@ -5,6 +5,17 @@ All notable changes to **FairReturn** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-26 (Zero-Install Docs Workbench)
+
+### Added
+- **Live Shopify Margin Recovery & Return Policy Simulator (`docs/` v1.1.0):**
+  - Enforced Strict Content Security Policy (`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';`) across all 4 public GitHub Pages documents (`index.html`, `privacy.html`, `terms.html`, `support.html`).
+  - Upgraded the BigInt cent-exact calculator into a **3-Preset Merchant Profit & Exchange Recovery Workbench**: (a) *DTC Apparel Store (28% Return Rate · Wardrobing Drain)*, (b) *Consumer Electronics ($320 AOV · Restocking vs Store Credit Bonus)*, and (c) *Optimized Exchange-First Store (45% Exchange Conversion)*.
+  - Added exact BigInt **Return Shipping + COGS Salvage Breakdown** (reverse logistics cost, restockable COGS salvage value, wardrobing/open-box write-down, and total return drain reduction).
+  - Added **Recommended Bonus Store-Credit % Optimizer** with exact BigInt break-even ceiling calculation, 7-tier sensitivity curve, and 1-click optimal bonus application.
+  - Added **CFO Return Economics Report** client-side downloads (`.json` and XSS-escaped Printable `.html` with `script-src 'none'` CSP) plus Print/PDF styling.
+  - Expanded `tests/verify-repo.test.mjs` with Strict CSP, 3-preset BigInt regression, bonus optimizer, and XSS export safety assertions.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

@@ -347,6 +347,133 @@ code {
   border: 1px solid var(--sky-border);
 }
 
+.badge-neutral {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--subtle);
+  border: 1px solid var(--border-strong);
+}
+
+.preset-btn {
+  max-width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+
+.preset-btn.is-active {
+  box-shadow: 0 0 0 2px var(--emerald);
+}
+
+.preset-context-bar {
+  background: rgba(9, 17, 31, 0.72);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--emerald);
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 0.95rem;
+  font-size: 0.85rem;
+  color: var(--subtle);
+  margin-bottom: 1.15rem;
+}
+
+.field-group-wide {
+  grid-column: span 2;
+}
+
+.export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.subpanel {
+  margin-top: 1.35rem;
+}
+
+.subpanel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.65rem;
+}
+
+.subpanel-head .diagnostics-heading {
+  margin: 0;
+}
+
+.logistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.logistics-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 0.95rem;
+  min-width: 0;
+}
+
+.logistics-value {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.row-optimal {
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.workbench-cta-bar {
+  margin-top: 1.35rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--emerald-border);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), rgba(56, 189, 248, 0.07));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.workbench-cta-sub {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--subtle);
+  margin-top: 0.2rem;
+}
+
+.workbench-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+@media print {
+  .site-header,
+  .preset-toolbar,
+  .calc-actions,
+  .workbench-cta-bar,
+  .site-footer {
+    display: none;
+  }
+  body {
+    background: #ffffff;
+    color: #0f172a;
+  }
+  .calc-shell,
+  .summary-card,
+  .logistics-card,
+  .table-wrap {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    box-shadow: none;
+  }
+}
+
 /* Hero */
 .hero {
   padding: 3.75rem 0 2.5rem;
@@ -878,7 +1005,8 @@ code {
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
   .stat-strip,
-  .calc-form-grid {
+  .calc-form-grid,
+  .logistics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .summary-grid,
@@ -888,6 +1016,9 @@ code {
 }
 
 @media (max-width: 740px) {
+  .field-group-wide {
+    grid-column: span 1;
+  }
   .nav-toggle {
     display: inline-flex;
   }
@@ -919,7 +1050,8 @@ code {
   .grid-3,
   .summary-grid,
   .stat-strip,
-  .calc-form-grid {
+  .calc-form-grid,
+  .logistics-grid {
     grid-template-columns: 1fr;
   }
 

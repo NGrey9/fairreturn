@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FairReturn — Shopify Instant Exchange, Bonus Store Credit &amp; Margin Retention Calculator</title>
-  <meta name="description" content="Open-core MIT Shopify Returns, Delivery-Date Eligibility, Instant Exchange &amp; Bonus Store Credit App with Multi-Tenant SQLite WAL isolation and exact BigInt Return-to-Exchange Margin Calculator.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';">
+  <title>FairReturn v1.1.0 — Live Shopify Margin Recovery &amp; Return Policy Simulator</title>
+  <meta name="description" content="Zero-install Shopify Margin Recovery &amp; Return Policy Simulator (v1.1.0) with BigInt cent-exact Return Shipping + COGS Salvage modeling, Optimal Bonus Store Credit solver, CFO report export, and MIT multi-tenant Shopify Returns app.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -19,7 +20,7 @@
         </span>
         <span class="brand-text">
           <span>Fair<span class="brand-accent">Return</span></span>
-          <span class="brand-sub">Shopify Returns · Instant Exchange · VeriStack Studio</span>
+          <span class="brand-sub">v1.1.0 Workbench · Shopify Returns · VeriStack Studio</span>
         </span>
       </a>
 
@@ -29,7 +30,7 @@
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="primary-nav">
-          <li><a href="#calculator">Margin Calculator</a></li>
+          <li><a href="#calculator">Margin Workbench</a></li>
           <li><a href="#architecture">Engine</a></li>
           <li><a href="#shopify-plans">Shopify Plans</a></li>
           <li><a href="#rollout">Managed Rollout</a></li>
@@ -45,20 +46,20 @@
   <main id="main-content">
     <section class="hero">
       <div class="container">
-        <span class="eyebrow">Open-Core MIT · Delivery-Date Return Window · 0% Shopify Rev-Share up to $1M</span>
-        <h1>Turn Shopify Cash Refunds into Instant Exchanges &amp; Bonus Store Credit</h1>
+        <span class="eyebrow">v1.1.0 Zero-Install Workbench · MIT Open-Core · 0% Shopify Rev-Share on First $1M</span>
+        <h1>Turn Shopify Cash Refunds into Instant Exchanges &amp; Margin-Optimal Store Credit</h1>
         <p class="hero-lead">
-          Self-hostable MIT TypeScript Shopify App built on Node.js 24 (<code>node:sqlite</code> WAL) and Fastify 5.
-          Unlock real <strong>delivery-date return eligibility</strong> (<code>deliveredAt</code>),
-          <strong>1-click size/variant exchanges</strong>, and <strong>+10% Bonus Store Credit</strong> on flat-rate
-          <code>$19&ndash;$49/month</code> plans&mdash;hardened by 15 adversarial multi-tenant isolation probes,
-          Shopify App Proxy HMAC verification, and zero-raw-PII GDPR webhooks.
+          Simulate your exact monthly &amp; annual return economics right in the browser with our
+          <strong>100% offline BigInt cent-exact Return Policy Workbench</strong>&mdash;then self-host the MIT TypeScript
+          Shopify App (Node.js 24 <code>node:sqlite</code> WAL + Fastify 5) with real
+          <strong>delivery-date eligibility</strong> (<code>deliveredAt</code>),
+          <strong>1-click size/variant exchanges</strong>, and flat-rate <code>$19&ndash;$49/month</code> plans.
         </p>
 
         <div class="cta-row">
-          <a class="btn btn-primary" href="#calculator">Open Margin Retention Calculator</a>
+          <a class="btn btn-primary" href="#calculator">Launch Margin Recovery Simulator</a>
           <a class="btn btn-secondary" href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">View MIT Source on GitHub</a>
-          <a class="btn btn-sky" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Request Managed Rollout</a>
+          <a class="btn btn-sky" href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
         </div>
 
         <div class="stat-strip">
@@ -78,8 +79,8 @@
             <div class="stat-note">App Proxy · GraphQL ACTIVE Billing</div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">Calculator Privacy</div>
-            <div class="stat-value">100% Local</div>
+            <div class="stat-label">Workbench Privacy</div>
+            <div class="stat-value">Strict CSP</div>
             <div class="stat-note">0 bytes uploaded · 0 external CDNs</div>
           </div>
         </div>
@@ -89,43 +90,53 @@
     <section class="section" id="calculator">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow eyebrow-sky">100% Client-Side BigInt Math · Built for Shopify Brands &amp; Agencies</span>
-          <h2>Interactive Return-to-Exchange &amp; Bonus Store Credit Margin Calculator</h2>
+          <span class="eyebrow eyebrow-sky">v1.1.0 Live Shopify Margin Recovery &amp; Return Policy Simulator · 100% Offline BigInt</span>
+          <h2>Merchant Profit, Return Logistics &amp; Exchange Recovery Workbench</h2>
           <p>
-            Model how shifting cash refunds into <strong>Instant Size/Variant Exchanges</strong> and
-            <strong>Bonus Store Credit</strong> protects gross margin after accounting for your true COGS cost of
-            bonus credit, exchange upsell lift, restocking fee recovery, and flat-rate returns platform savings. All
-            arithmetic executes locally in exact integer cents (<code>BigInt</code>) with zero network calls.
+            Compare 3 real-world Shopify store economics profiles or dial in your store's AOV, return rate, reverse
+            shipping cost, and COGS salvage rate. All arithmetic executes locally in exact integer cents
+            (<code>BigInt</code>) with zero network requests and generates an audit-ready
+            <strong>CFO Return Economics Report</strong> (<code>.json</code> or Printable <code>.html</code>).
           </p>
         </div>
 
         <div class="calc-shell">
           <div class="calc-top">
             <div>
-              <h3 class="calc-title">Shopify Revenue &amp; Margin Retention Simulator</h3>
+              <h3 class="calc-title">3-Preset Shopify Margin Recovery &amp; Bonus Credit Optimizer</h3>
               <p class="calc-sub">
-                Choose a vertical preset or enter your store metrics. Bonus credit is computed strictly on eligible
-                merchandise and costed at your COGS rate (<code>100% &minus; Gross Margin %</code>).
+                Bonus store credit is computed strictly on eligible merchandise (never shipping) and costed at your true
+                COGS rate (<code>100% &minus; Gross Margin %</code>).
               </p>
             </div>
-            <span class="badge badge-pass">Offline BigInt Engine · Zero Uploads</span>
+            <span class="badge badge-pass">v1.1.0 BigInt · Strict CSP · Offline</span>
           </div>
 
-          <div class="preset-toolbar">
-            <button type="button" class="btn btn-primary btn-sm" id="btn-preset-apparel">
-              Preset: DTC Apparel (2,500 orders · $120 AOV)
+          <div class="preset-toolbar" role="group" aria-label="Shopify merchant scenario presets">
+            <button type="button" class="btn btn-primary btn-sm preset-btn is-active" id="btn-preset-apparel" data-preset="apparel" aria-pressed="true">
+              1. DTC Apparel Store (28% Return · Wardrobing Drain)
             </button>
-            <button type="button" class="btn btn-sky btn-sm" id="btn-preset-footwear">
-              Preset: Footwear &amp; Sizing (1,200 orders · $145 AOV)
+            <button type="button" class="btn btn-sky btn-sm preset-btn" id="btn-preset-electronics" data-preset="electronics" aria-pressed="false">
+              2. Consumer Electronics ($320 AOV · Restocking vs Credit)
             </button>
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-preset-outerwear">
-              Preset: High-AOV Outerwear (600 orders · $285 AOV)
+            <button type="button" class="btn btn-secondary btn-sm preset-btn" id="btn-preset-exchange-first" data-preset="exchange-first" aria-pressed="false">
+              3. Optimized Exchange-First (45% Exchange Conv.)
             </button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-calc">Reset Defaults</button>
           </div>
 
+          <div class="preset-context-bar" id="preset-context-note" role="status" aria-live="polite">
+            Loaded Preset: DTC Apparel Store (28% Return Rate · Wardrobing Drain) — High physical return rate with 28% unsalvageable wardrobing COGS write-down.
+          </div>
+
           <form id="retention-calc-form">
             <div class="calc-form-grid">
+              <div class="field-group field-group-wide">
+                <label for="input-store-name">Store / Brand Name (CFO Report Header)</label>
+                <input id="input-store-name" type="text" maxlength="120" value="Atelier DTC Apparel" autocomplete="off">
+                <span class="field-hint">Rendered DOM-safe locally &amp; escaped in exported reports</span>
+              </div>
+
               <div class="field-group">
                 <label for="input-monthly-orders">Monthly Fulfilled Orders</label>
                 <input id="input-monthly-orders" type="number" min="1" max="10000000" step="1" value="2500" required>
@@ -140,8 +151,8 @@
 
               <div class="field-group">
                 <label for="input-return-rate">Return Rate (%)</label>
-                <input id="input-return-rate" type="number" min="0" max="100" step="0.1" value="18.0" required>
-                <span class="field-hint">Apparel DTC typical: 15%&ndash;28%</span>
+                <input id="input-return-rate" type="number" min="0" max="100" step="0.1" value="28.0" required>
+                <span class="field-hint">Apparel DTC drain: 20%&ndash;32%</span>
               </div>
 
               <div class="field-group">
@@ -151,20 +162,32 @@
               </div>
 
               <div class="field-group">
+                <label for="input-return-shipping">Return Shipping + Handling ($/RMA)</label>
+                <input id="input-return-shipping" type="number" min="0" max="500" step="0.50" value="14.50" required>
+                <span class="field-hint">Inbound label + 3PL inspection/repack</span>
+              </div>
+
+              <div class="field-group">
+                <label for="input-salvage-rate">Restockable COGS Salvage (%)</label>
+                <input id="input-salvage-rate" type="number" min="0" max="100" step="1" value="72.0" required>
+                <span class="field-hint">Remainder = wardrobing / open-box write-down</span>
+              </div>
+
+              <div class="field-group">
                 <label for="input-baseline-retention">Current Exchange/Credit Rate (%)</label>
-                <input id="input-baseline-retention" type="number" min="0" max="100" step="0.5" value="15.0" required>
+                <input id="input-baseline-retention" type="number" min="0" max="100" step="0.5" value="14.0" required>
                 <span class="field-hint">Baseline retained before FairReturn</span>
               </div>
 
               <div class="field-group">
                 <label for="input-exchange-share">Target Instant Exchange Share (%)</label>
-                <input id="input-exchange-share" type="number" min="0" max="100" step="0.5" value="30.0" required>
+                <input id="input-exchange-share" type="number" min="0" max="100" step="0.5" value="32.0" required>
                 <span class="field-hint">1-click size/variant swaps</span>
               </div>
 
               <div class="field-group">
                 <label for="input-store-credit-share">Target Bonus Credit Share (%)</label>
-                <input id="input-store-credit-share" type="number" min="0" max="100" step="0.5" value="25.0" required>
+                <input id="input-store-credit-share" type="number" min="0" max="100" step="0.5" value="26.0" required>
                 <span class="field-hint">Shoppers picking bonus store credit</span>
               </div>
 
@@ -176,7 +199,7 @@
 
               <div class="field-group">
                 <label for="input-exchange-upsell">Avg. Exchange Upsell (USD)</label>
-                <input id="input-exchange-upsell" type="number" min="0" max="10000" step="0.01" value="12.00" required>
+                <input id="input-exchange-upsell" type="number" min="0" max="10000" step="0.01" value="14.00" required>
                 <span class="field-hint">Upgrade diff collected per exchange</span>
               </div>
 
@@ -188,7 +211,7 @@
 
               <div class="field-group">
                 <label for="input-current-tool">Current Returns App Cost ($/mo)</label>
-                <input id="input-current-tool" type="number" min="0" max="10000" step="1" value="155.00" required>
+                <input id="input-current-tool" type="number" min="0" max="10000" step="1" value="199.00" required>
                 <span class="field-hint">Compared vs. FairReturn $0/$19/$49</span>
               </div>
             </div>
@@ -196,41 +219,106 @@
             <div class="calc-actions">
               <div class="calc-actions-left">
                 <button type="submit" class="btn btn-primary btn-sm" id="btn-calculate-retention">
-                  Calculate Margin Impact
+                  Calculate Margin Recovery
+                </button>
+                <button type="button" class="btn btn-sky btn-sm" id="btn-apply-optimal-bonus">
+                  Apply Optimal Bonus %
                 </button>
               </div>
-              <span class="calc-precision-note mono">
-                BigInt integer cents · Symmetric half-up rounding · 0 bytes sent to server
-              </span>
+              <div class="export-bar" role="group" aria-label="Export CFO Return Economics Report">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">
+                  Export CFO Report (.json)
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-export-html">
+                  Export Printable Report (.html)
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-print-report">
+                  Print / PDF
+                </button>
+              </div>
             </div>
           </form>
 
           <div class="verdict-banner" id="calc-verdict" role="status" aria-live="polite">
             <div class="verdict-main">
               <span class="badge badge-pass">BIGINT EXACT</span>
-              <span class="verdict-title">Calculating return-to-exchange margin impact...</span>
+              <span class="verdict-title">Calculating return-to-exchange margin recovery...</span>
             </div>
           </div>
 
           <div class="summary-grid" id="calc-summary"></div>
 
-          <h4 class="diagnostics-heading">Monthly P&amp;L Comparison: Status Quo vs. FairReturn Retention Funnel</h4>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Financial Metric</th>
-                  <th>Current Baseline</th>
-                  <th>With FairReturn</th>
-                  <th>Impact / Notes</th>
-                </tr>
-              </thead>
-              <tbody id="calc-breakdown-body">
-                <tr>
-                  <td colspan="4">Adjust inputs above to compute BigInt cent-exact return retention metrics.</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="subpanel">
+            <div class="subpanel-head">
+              <h4 class="diagnostics-heading">1. Return Shipping &amp; COGS Salvage Breakdown (Monthly BigInt Cents)</h4>
+              <span class="calc-precision-note mono">Inbound logistics + wardrobing / open-box COGS shrinkage</span>
+            </div>
+            <div class="logistics-grid" id="calc-logistics-summary"></div>
+          </div>
+
+          <div class="subpanel">
+            <div class="subpanel-head">
+              <h4 class="diagnostics-heading">2. Recommended Bonus Store-Credit % Optimizer (Net Margin Curve)</h4>
+              <span class="calc-precision-note mono" id="calc-breakeven-note">Computing BigInt break-even ceiling...</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bonus Credit Offer</th>
+                    <th>Projected Credit Share</th>
+                    <th>Bonus COGS Cost / Mo</th>
+                    <th>Projected Net Margin / Mo</th>
+                    <th>Annualized Margin Lift</th>
+                    <th>Policy Recommendation</th>
+                  </tr>
+                </thead>
+                <tbody id="calc-optimizer-body">
+                  <tr>
+                    <td colspan="6">Evaluating candidate bonus store-credit percentages...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="subpanel">
+            <div class="subpanel-head">
+              <h4 class="diagnostics-heading">3. Monthly P&amp;L Comparison: Status Quo vs. FairReturn Retention Funnel</h4>
+              <span class="calc-precision-note mono">Exact integer cents · Symmetric half-up rounding</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Financial Metric</th>
+                    <th>Current Baseline</th>
+                    <th>With FairReturn</th>
+                    <th>Impact / Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="calc-breakdown-body">
+                  <tr>
+                    <td colspan="4">Adjust inputs above to compute BigInt cent-exact return retention metrics.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="workbench-cta-bar">
+            <div>
+              <strong>Ready to capture this margin on Shopify with 0% overage penalties?</strong>
+              <span class="workbench-cta-sub">Deploy the open-source MIT engine yourself or commission a fixed-scope Shopify Plus / 3PL rollout.</span>
+            </div>
+            <div class="workbench-cta-actions">
+              <a class="btn btn-primary btn-sm" href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">
+                VeriStack Studio Rollouts
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">
+                GitHub MIT Source
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -438,7 +526,7 @@ cp .env.example .env &amp;&amp; npm start</code></pre>
         <a href="./terms.html">Terms</a>
         <a href="./support.html">Support</a>
         <a href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+        <a href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
         <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
       </div>
     </div>
