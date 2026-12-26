@@ -1,0 +1,56 @@
+{
+  "name": "fairreturn",
+  "version": "1.0.0",
+  "description": "FairReturn — Open-Core Shopify Returns, Delivery-Date Eligibility, Instant Exchange & Bonus Store Credit App with Multi-Tenant SQLite WAL Isolation",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "homepage": "https://ngrey9.github.io/fairreturn/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/fairreturn.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NGrey9/fairreturn/issues"
+  },
+  "author": "Nguyen Thanh Nhan <nguyennhanqng123@gmail.com> (https://ngrey9.github.io/veristack-studio/)",
+  "license": "MIT",
+  "keywords": [
+    "shopify-app",
+    "shopify-returns",
+    "instant-exchange",
+    "store-credit",
+    "bonus-store-credit",
+    "delivery-date-returns",
+    "rma",
+    "revenue-retention",
+    "shopify-app-proxy",
+    "gdpr",
+    "sqlite-wal",
+    "fastify",
+    "typescript"
+  ],
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node --no-warnings=ExperimentalWarning dist/index.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:repo": "node --test tests/verify-repo.test.mjs",
+    "pretest": "tsc -p tsconfig.json",
+    "test": "vitest run && node --test tests/verify-repo.test.mjs",
+    "test:watch": "vitest"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "fastify": "^5.7.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}

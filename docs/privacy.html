@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — FairReturn (Shopify Protected Customer Data &amp; GDPR)</title>
+  <meta name="description" content="Official GDPR and Shopify Protected Customer Data Privacy Policy for FairReturn, maintained by Nguyen Thanh Nhan / VeriStack Studio (NGrey9).">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="26" height="26">
+        </span>
+        <span class="brand-text">
+          <span>Fair<span class="brand-accent">Return</span></span>
+          <span class="brand-sub">Shopify Returns · Instant Exchange · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Legal Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./index.html">Calculator</a></li>
+          <li><a href="./privacy.html" aria-current="page">Privacy</a></li>
+          <li><a href="./terms.html">Terms</a></li>
+          <li><a href="./support.html">Support</a></li>
+          <li><a class="btn btn-secondary btn-sm" href="./index.html">Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Effective Date: December 26, 2026 · GDPR &amp; Shopify Protected Customer Data</span>
+        <h1>Privacy Policy</h1>
+        <p class="hero-lead">
+          How <strong>FairReturn</strong> &mdash; maintained by <strong>Nguyen Thanh Nhan (NGrey9 / VeriStack Studio)</strong>
+          &mdash; processes Shopify merchant and buyer return records, executes mandatory GDPR compliance webhooks with
+          zero raw PII retention in audit tables, and operates our 100% local browser calculator.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container">
+        <article class="legal-card">
+          <div class="callout">
+            <p>
+              <strong>Zero-Upload Margin Calculator &amp; Zero-Raw-PII GDPR Audit Trail:</strong> The interactive
+              Return-to-Exchange &amp; Bonus Store Credit Margin Calculator hosted on
+              <code>https://ngrey9.github.io/fairreturn/</code> runs 100% locally inside your browser using
+              <code>BigInt</code> arithmetic. Zero revenue metrics or store data leave your device, and this static
+              documentation site uses zero cookies, zero external CDNs, and zero analytics trackers.
+            </p>
+          </div>
+
+          <h2>1. Scope &amp; Data Controller vs. Data Processor Roles</h2>
+          <p>
+            This Privacy Policy covers both (a) the static documentation and client-side Margin Retention Calculator at
+            <code>https://ngrey9.github.io/fairreturn/</code>, and (b) the <strong>FairReturn</strong> Shopify App
+            (whether self-hosted under the MIT License or operated as a managed Shopify App Store deployment).
+          </p>
+          <ul>
+            <li><strong>Shopify Merchants (Data Controller):</strong> When FairReturn is installed on a Shopify store, the merchant acts as the GDPR Data Controller for customer order, fulfillment, and return (RMA) records.</li>
+            <li><strong>Self-Hosted MIT Deployments:</strong> When you self-host FairReturn on your own infrastructure, VeriStack Studio receives zero merchant or customer data.</li>
+            <li><strong>Managed Shopify App Deployments (Data Processor):</strong> Where operated by VeriStack Studio, FairReturn processes Shopify Protected Customer Data strictly on the merchant's documented instructions to authenticate buyer return lookups, enforce delivery-date return eligibility, and administer instant exchanges, bonus store credit, and refunds.</li>
+          </ul>
+
+          <h2>2. Shopify Protected Customer Data &amp; Least-Privilege Scopes</h2>
+          <p>
+            FairReturn requests only the minimum Shopify Admin API scopes declared in <code>shopify.app.toml</code>:
+          </p>
+          <ul>
+            <li><code>read_orders</code> &mdash; Read order number, line items, discounts, currency, shipping charges, and buyer contact email/name solely to verify buyer ownership in the self-service return portal and compute exact return/exchange values.</li>
+            <li><code>read_fulfillments</code> &mdash; Capture carrier fulfillment and delivery timestamps (<code>deliveredAt</code>) to compute accurate delivery-date return eligibility windows.</li>
+            <li><code>read_products</code> &mdash; Read product tags (such as <code>final-sale</code>), product categories, and replacement variant pricing and inventory quantities for instant size/variant exchanges.</li>
+            <li><code>write_returns</code>, <code>write_draft_orders</code> &amp; <code>write_gift_cards</code> &mdash; Record approved RMAs, issue replacement exchange orders, and credit bonus store credit/gift cards upon merchant approval.</li>
+          </ul>
+          <p>
+            We do <strong>not</strong> access customer payment card numbers, Shopify Payments payout credentials,
+            storefront browsing histories, or advertising profiles. We never sell, rent, or use customer data for
+            marketing or AI model training.
+          </p>
+
+          <h2>3. Mandatory Shopify GDPR Webhooks &amp; Zero-Raw-PII Audit Log</h2>
+          <p>
+            Every incoming Shopify webhook is cryptographically verified over preserved raw request bytes against
+            <code>X-Shopify-Hmac-Sha256</code> using <code>crypto.timingSafeEqual</code> (rejecting invalid requests
+            with HTTP <code>401</code>). FairReturn implements all mandatory Shopify lifecycle and GDPR compliance
+            webhooks:
+          </p>
+          <ul>
+            <li><code>customers/data_request</code> &mdash; Returns matching tenant-scoped orders and RMAs so the merchant can fulfill GDPR Art. 15 Subject Access Requests while recording only aggregate match counts (zero raw PII) in <code>gdpr_requests</code>.</li>
+            <li><code>customers/redact</code> &mdash; Atomically scrubs <code>customer_id</code>, <code>customer_email</code> (replaced with <code>redacted@gdpr.invalid</code>), <code>customer_name</code> (replaced with <code>REDACTED</code>), <code>raw_json</code>, and <code>customer_note</code> across <code>orders</code>, <code>rmas</code>, and <code>rma_events</code> for the requesting shop only. The <code>gdpr_requests</code> audit log retains strictly <code>NULL</code> for <code>customer_id</code> and <code>customer_email</code>, storing only aggregate redaction counts and a truncated SHA-256 subject fingerprint prefix.</li>
+            <li><code>shop/redact</code> &mdash; Permanently deletes all tenant <code>rma_events</code>, <code>rmas</code>, <code>orders</code>, <code>rma_counters</code>, <code>billing_subscriptions</code>, and <code>shops</code> records for the uninstalled store without affecting sibling tenants.</li>
+            <li><code>app/uninstalled</code> &mdash; Immediately revokes stored Shopify OAuth <code>access_token</code> credentials and records the uninstall timestamp for that tenant only.</li>
+          </ul>
+
+          <h2>4. Multi-Tenant Isolation &amp; Anti-Order-Enumeration</h2>
+          <ul>
+            <li><strong>Strict Tenant Partitioning:</strong> Every database query, RMA sequence counter, analytics aggregate, CSV export, and billing callback is strictly partitioned by normalized <code>*.myshopify.com</code> <code>shop_domain</code> and verified by 15 automated adversarial multi-tenant tests.</li>
+            <li><strong>Constant-Time Buyer Lookup:</strong> Portal lookups compare HMAC-SHA256 digests of normalized buyer email using <code>crypto.timingSafeEqual</code> and return an identical generic HTTP <code>404</code> response whether an order does not exist or the email does not match, preventing order enumeration.</li>
+            <li><strong>Signed Storefront App Proxy:</strong> Storefront portal traffic routed through <code>/apps/returns</code> requires a valid cryptographic Shopify App Proxy <code>signature</code> (HTTP <code>401</code> on missing or replayed signatures).</li>
+          </ul>
+
+          <h2>5. Sub-Processors &amp; Billing</h2>
+          <ul>
+            <li><strong>Shopify Platform:</strong> Subscription billing runs exclusively through Shopify's Admin GraphQL Billing API (<code>appSubscriptionCreate</code> and <code>AppSubscriptionStatus</code> <code>ACTIVE</code> verification). FairReturn never collects or stores merchant credit card numbers.</li>
+            <li><strong>Zero Third-Party Analytics:</strong> Neither the Shopify Embedded Admin UI, the Buyer Return Portal, nor this GitHub Pages site loads third-party scripts, fonts, or tracking pixels.</li>
+          </ul>
+
+          <h2>6. Security &amp; Data Subject Rights</h2>
+          <p>
+            If you are a shopper seeking access, correction, or erasure of order/return records, please contact the
+            Shopify merchant from whom you purchased. Merchants, Data Protection Officers, and visitors with privacy
+            inquiries or GDPR requests may contact the maintainer directly (response within five (5) business days):
+          </p>
+          <p>
+            <strong>Nguyen Thanh Nhan (NGrey9) &mdash; VeriStack Studio</strong><br>
+            Email: <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a><br>
+            Security Policy: <a href="https://github.com/NGrey9/fairreturn/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a><br>
+            Repository: <a href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/fairreturn</a><br>
+            Studio Contact: <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> · VeriStack Studio · MIT License</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html">Support</a>
+        <a href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

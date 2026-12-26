@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support &amp; SLA — FairReturn (VeriStack Studio)</title>
+  <meta name="description" content="Official Shopify App Store support channels, response time SLAs, HMAC/App Proxy/Delivery-Date troubleshooting guide, and Managed Rollout contact for FairReturn.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="26" height="26">
+        </span>
+        <span class="brand-text">
+          <span>Fair<span class="brand-accent">Return</span></span>
+          <span class="brand-sub">Shopify Returns · Instant Exchange · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Support Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./index.html">Calculator</a></li>
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./terms.html">Terms</a></li>
+          <li><a href="./support.html" aria-current="page">Support</a></li>
+          <li><a class="btn btn-secondary btn-sm" href="./index.html">Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Direct Maintainer Support · Mon&ndash;Fri 09:00&ndash;18:00 ICT (UTC+7)</span>
+        <h1>Support &amp; Service Level Targets</h1>
+        <p class="hero-lead">
+          Official support channels, response time targets, and Shopify App troubleshooting guidance for
+          <strong>FairReturn</strong>, maintained by <strong>Nguyen Thanh Nhan (NGrey9 / VeriStack Studio)</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container">
+        <article class="legal-card">
+          <h2>1. Official Support Channels</h2>
+          <ul>
+            <li><strong>Merchant &amp; Technical Support Email (Primary):</strong> <a href="mailto:nguyennhanqng123@gmail.com?subject=%5BFairReturn%20Support%5D">nguyennhanqng123@gmail.com</a> (subject prefix: <code>[FairReturn Support]</code>).</li>
+            <li><strong>Public Bug Reports &amp; Feature Requests:</strong> <a href="https://github.com/NGrey9/fairreturn/issues" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/fairreturn/issues</a></li>
+            <li><strong>Private Security Vulnerability Reports:</strong> <a href="https://github.com/NGrey9/fairreturn/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Security Advisories</a> or <a href="mailto:nguyennhanqng123@gmail.com?subject=%5BFairReturn%20Security%5D">nguyennhanqng123@gmail.com</a>.</li>
+            <li><strong>Managed Rollouts &amp; Agency Integrations:</strong> <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a></li>
+          </ul>
+
+          <h2>2. Support Hours &amp; Response SLA Targets</h2>
+          <p>
+            Standard support hours are <strong>Monday through Friday, 09:00&ndash;18:00 ICT (UTC+7)</strong>, excluding
+            public holidays.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Severity Level</th>
+                  <th>Scope / Examples</th>
+                  <th>Initial Response Target</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Severity 1 · Critical / Security</strong></td>
+                  <td>App Proxy outage, Webhook HMAC failure, multi-tenant isolation alert, or confirmed vulnerability</td>
+                  <td>Within <strong>24 hours</strong> (security ack &le; 48h; critical patch target 24&ndash;72h)</td>
+                </tr>
+                <tr>
+                  <td><strong>Severity 2 · Functional Defect</strong></td>
+                  <td>Delivery-date window miscalculation, exchange inventory mismatch, billing callback issue, or CSV export bug</td>
+                  <td>Within <strong>1&ndash;2 business days</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Severity 3 · General Support</strong></td>
+                  <td>Shopify App Proxy setup, Final Sale tag rules, Bonus Store Credit configuration, or plan changes</td>
+                  <td>Within <strong>3 business days</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Severity 4 · Enhancement</strong></td>
+                  <td>Carrier label API connectors, ERP/3PL integrations, or portal localization proposals</td>
+                  <td>Triaged on GitHub Issues within <strong>5 business days</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3. Fast Troubleshooting Checklist</h2>
+          <ol>
+            <li><strong>Shopify Webhook HTTP 401:</strong> Confirm <code>SHOPIFY_API_SECRET</code> matches the Client Secret in Shopify Partner Dashboard and that your reverse proxy passes the exact raw JSON body unmodified.</li>
+            <li><strong>Storefront App Proxy <code>/apps/returns</code> HTTP 401:</strong> Verify the App Proxy subpath (<code>apps/returns</code>) is deployed via <code>shopify app deploy</code> and signed with the same Client Secret as <code>SHOPIFY_API_SECRET</code>.</li>
+            <li><strong>Order Showing <code>NOT_YET_DELIVERED</code>:</strong> Confirm your carrier posts tracking updates so Shopify emits <code>fulfillments/update</code> with <code>shipment_status: "delivered"</code>, or configure <code>fallbackAnchors: ["FULFILLED_AT", "CREATED_AT"]</code> in policy settings.</li>
+            <li><strong>Billing Callback HTTP 403 (<code>UNVERIFIED_SUBSCRIPTION</code>):</strong> Production stores must complete charge approval inside Shopify Admin so Admin GraphQL reports <code>AppSubscription.status === "ACTIVE"</code> before FairReturn activates Starter or Pro.</li>
+            <li><strong>CSV Export HTTP 403 (<code>PLAN_FEATURE_LOCKED</code>):</strong> Verify the store's active plan is <code>Pro Flat ($49/mo)</code>.</li>
+          </ol>
+
+          <div class="callout">
+            <p>
+              <strong>Privacy Reminder:</strong> Never attach Shopify API secrets, OAuth tokens, or unredacted shopper
+              emails/orders to public GitHub issues or support emails. Always redact personal customer data before
+              sharing troubleshooting logs.
+            </p>
+          </div>
+
+          <h2>4. Maintainer Contact</h2>
+          <p>
+            <strong>Nguyen Thanh Nhan (NGrey9) &mdash; VeriStack Studio</strong><br>
+            Support Email: <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a><br>
+            Studio Contact: <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a><br>
+            GitHub Repository: <a href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/fairreturn</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> · VeriStack Studio · MIT License</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html">Support</a>
+        <a href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

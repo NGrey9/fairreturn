@@ -1,0 +1,53 @@
+# Shopify App Configuration — FairReturn (Returns, Instant Exchange & Bonus Store Credit)
+# Link your Shopify Partner App with: shopify app config link
+# Deploy webhooks, App Proxy & scopes with: shopify app deploy
+client_id = ""
+name = "FairReturn — Returns & Exchanges"
+handle = "fairreturn-returns"
+application_url = "http://localhost:3020"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = "demo-atelier-fashion.myshopify.com"
+
+[access_scopes]
+# Least-privilege scopes required for delivery-date returns, instant exchanges & bonus store credit
+scopes = "read_orders,read_fulfillments,read_products,write_returns,write_draft_orders,write_gift_cards"
+
+[auth]
+# Replace with your deployed HTTPS origin (or run 'shopify app dev' to auto-update)
+redirect_urls = [
+  "http://localhost:3020/auth/callback",
+  "http://localhost:3020/api/auth/callback"
+]
+
+# Storefront Self-Service Return Portal hosted seamlessly on the merchant's domain (/apps/returns)
+[app_proxy]
+url = "http://localhost:3020/apps/returns"
+subpath = "returns"
+prefix = "apps"
+
+[webhooks]
+api_version = "2026-01"
+
+  [[webhooks.subscriptions]]
+  topics = [
+    "orders/create",
+    "fulfillments/update",
+    "returns/request",
+    "app/uninstalled"
+  ]
+  uri = "/webhooks/shopify"
+
+  # Mandatory GDPR compliance webhooks (required for Shopify App Store review)
+  [[webhooks.subscriptions]]
+  compliance_topics = [
+    "customers/data_request",
+    "customers/redact",
+    "shop/redact"
+  ]
+  uri = "/webhooks/compliance"
+
+[pos]
+embedded = false

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FairReturn — Shopify Instant Exchange, Bonus Store Credit &amp; Margin Retention Calculator</title>
+  <meta name="description" content="Open-core MIT Shopify Returns, Delivery-Date Eligibility, Instant Exchange &amp; Bonus Store Credit App with Multi-Tenant SQLite WAL isolation and exact BigInt Return-to-Exchange Margin Calculator.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="26" height="26">
+        </span>
+        <span class="brand-text">
+          <span>Fair<span class="brand-accent">Return</span></span>
+          <span class="brand-sub">Shopify Returns · Instant Exchange · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="#calculator">Margin Calculator</a></li>
+          <li><a href="#architecture">Engine</a></li>
+          <li><a href="#shopify-plans">Shopify Plans</a></li>
+          <li><a href="#rollout">Managed Rollout</a></li>
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./terms.html">Terms</a></li>
+          <li><a href="./support.html">Support</a></li>
+          <li><a class="btn btn-secondary btn-sm" href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Open-Core MIT · Delivery-Date Return Window · 0% Shopify Rev-Share up to $1M</span>
+        <h1>Turn Shopify Cash Refunds into Instant Exchanges &amp; Bonus Store Credit</h1>
+        <p class="hero-lead">
+          Self-hostable MIT TypeScript Shopify App built on Node.js 24 (<code>node:sqlite</code> WAL) and Fastify 5.
+          Unlock real <strong>delivery-date return eligibility</strong> (<code>deliveredAt</code>),
+          <strong>1-click size/variant exchanges</strong>, and <strong>+10% Bonus Store Credit</strong> on flat-rate
+          <code>$19&ndash;$49/month</code> plans&mdash;hardened by 15 adversarial multi-tenant isolation probes,
+          Shopify App Proxy HMAC verification, and zero-raw-PII GDPR webhooks.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#calculator">Open Margin Retention Calculator</a>
+          <a class="btn btn-secondary" href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">View MIT Source on GitHub</a>
+          <a class="btn btn-sky" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Request Managed Rollout</a>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-card">
+            <div class="stat-label">Monetary Engine</div>
+            <div class="stat-value">BigInt Cents</div>
+            <div class="stat-note">Symmetric half-up · 0 float drift</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Tenant Isolation</div>
+            <div class="stat-value tabular">15 Probes</div>
+            <div class="stat-note">Adversarial multi-tenant test suite</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Shopify Security</div>
+            <div class="stat-value">HMAC + GDPR</div>
+            <div class="stat-note">App Proxy · GraphQL ACTIVE Billing</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Calculator Privacy</div>
+            <div class="stat-value">100% Local</div>
+            <div class="stat-note">0 bytes uploaded · 0 external CDNs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow eyebrow-sky">100% Client-Side BigInt Math · Built for Shopify Brands &amp; Agencies</span>
+          <h2>Interactive Return-to-Exchange &amp; Bonus Store Credit Margin Calculator</h2>
+          <p>
+            Model how shifting cash refunds into <strong>Instant Size/Variant Exchanges</strong> and
+            <strong>Bonus Store Credit</strong> protects gross margin after accounting for your true COGS cost of
+            bonus credit, exchange upsell lift, restocking fee recovery, and flat-rate returns platform savings. All
+            arithmetic executes locally in exact integer cents (<code>BigInt</code>) with zero network calls.
+          </p>
+        </div>
+
+        <div class="calc-shell">
+          <div class="calc-top">
+            <div>
+              <h3 class="calc-title">Shopify Revenue &amp; Margin Retention Simulator</h3>
+              <p class="calc-sub">
+                Choose a vertical preset or enter your store metrics. Bonus credit is computed strictly on eligible
+                merchandise and costed at your COGS rate (<code>100% &minus; Gross Margin %</code>).
+              </p>
+            </div>
+            <span class="badge badge-pass">Offline BigInt Engine · Zero Uploads</span>
+          </div>
+
+          <div class="preset-toolbar">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-preset-apparel">
+              Preset: DTC Apparel (2,500 orders · $120 AOV)
+            </button>
+            <button type="button" class="btn btn-sky btn-sm" id="btn-preset-footwear">
+              Preset: Footwear &amp; Sizing (1,200 orders · $145 AOV)
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-preset-outerwear">
+              Preset: High-AOV Outerwear (600 orders · $285 AOV)
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-calc">Reset Defaults</button>
+          </div>
+
+          <form id="retention-calc-form">
+            <div class="calc-form-grid">
+              <div class="field-group">
+                <label for="input-monthly-orders">Monthly Fulfilled Orders</label>
+                <input id="input-monthly-orders" type="number" min="1" max="10000000" step="1" value="2500" required>
+                <span class="field-hint">Orders shipped per month</span>
+              </div>
+
+              <div class="field-group">
+                <label for="input-aov">Average Order Value (USD)</label>
+                <input id="input-aov" type="number" min="1" max="100000" step="0.01" value="120.00" required>
+                <span class="field-hint">Parsed to exact integer cents</span>
+              </div>
+
+              <div class="field-group">
+                <label for="input-return-rate">Return Rate (%)</label>
+                <input id="input-return-rate" type="number" min="0" max="100" step="0.1" value="18.0" required>
+                <span class="field-hint">Apparel DTC typical: 15%&ndash;28%</span>
+              </div>
+
+              <div class="field-group">
+                <label for="input-gross-margin">Product Gross Margin (%)</label>
+                <input id="input-gross-margin" type="number" min="1" max="99" step="0.5" value="65.0" required>
+                <span class="field-hint">COGS = 100% &minus; Gross Margin</span>
+              </div>
+
+              <div class="field-group">
+                <label for="input-baseline-retention">Current Exchange/Credit Rate (%)</label>
+                <input id="input-baseline-retention" type="number" min="0" max="100" step="0.5" value="15.0" required>
+                <span class="field-hint">Baseline retained before FairReturn</span>
+              </div>
+
+              <div class="field-group">
+                <label for="input-exchange-share">Target Instant Exchange Share (%)</label>
+                <input id="input-exchange-share" type="number" min="0" max="100" step="0.5" value="30.0" required>
+                <span class="field-hint">1-click size/variant swaps</span>
+              </div>
+
+              <div class="field-group">
+                <label for="input-store-credit-share">Target Bonus Credit Share (%)</label>
+                <input id="input-store-credit-share" type="number" min="0" max="100" step="0.5" value="25.0" required>
+                <span class="field-hint">Shoppers picking bonus store credit</span>
+              </div>
+
+              <div class="field-group">
+                <label for="input-bonus-credit">Bonus Store Credit Offer (%)</label>
+                <input id="input-bonus-credit" type="number" min="0" max="50" step="0.5" value="10.0" required>
+                <span class="field-hint">Eligible merchandise only (0% on ship)</span>
+              </div>
+
+              <div class="field-group">
+                <label for="input-exchange-upsell">Avg. Exchange Upsell (USD)</label>
+                <input id="input-exchange-upsell" type="number" min="0" max="10000" step="0.01" value="12.00" required>
+                <span class="field-hint">Upgrade diff collected per exchange</span>
+              </div>
+
+              <div class="field-group">
+                <label for="input-restocking-fee">Refund Restocking Fee (%)</label>
+                <input id="input-restocking-fee" type="number" min="0" max="50" step="0.5" value="10.0" required>
+                <span class="field-hint">Cash refunds only (waived on swaps)</span>
+              </div>
+
+              <div class="field-group">
+                <label for="input-current-tool">Current Returns App Cost ($/mo)</label>
+                <input id="input-current-tool" type="number" min="0" max="10000" step="1" value="155.00" required>
+                <span class="field-hint">Compared vs. FairReturn $0/$19/$49</span>
+              </div>
+            </div>
+
+            <div class="calc-actions">
+              <div class="calc-actions-left">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-calculate-retention">
+                  Calculate Margin Impact
+                </button>
+              </div>
+              <span class="calc-precision-note mono">
+                BigInt integer cents · Symmetric half-up rounding · 0 bytes sent to server
+              </span>
+            </div>
+          </form>
+
+          <div class="verdict-banner" id="calc-verdict" role="status" aria-live="polite">
+            <div class="verdict-main">
+              <span class="badge badge-pass">BIGINT EXACT</span>
+              <span class="verdict-title">Calculating return-to-exchange margin impact...</span>
+            </div>
+          </div>
+
+          <div class="summary-grid" id="calc-summary"></div>
+
+          <h4 class="diagnostics-heading">Monthly P&amp;L Comparison: Status Quo vs. FairReturn Retention Funnel</h4>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Financial Metric</th>
+                  <th>Current Baseline</th>
+                  <th>With FairReturn</th>
+                  <th>Impact / Notes</th>
+                </tr>
+              </thead>
+              <tbody id="calc-breakdown-body">
+                <tr>
+                  <td colspan="4">Adjust inputs above to compute BigInt cent-exact return retention metrics.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Node.js 24 · TypeScript 5.9 Strict · Native node:sqlite WAL</span>
+          <h2>Production Multi-Tenant Returns &amp; Security Architecture</h2>
+          <p>
+            Engineered for Shopify brands and agencies that want deterministic cent-exact return economics, strict
+            cross-tenant isolation, and full MIT source auditability without black-box overage billing.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>1. Delivery-Date Rules &amp; BigInt Math</h3>
+            <p>
+              Anchors return eligibility on authoritative carrier <code>deliveredAt</code> timestamps from
+              <code>fulfillments/update</code> (inclusive through the final UTC calendar day) with configurable fallback
+              and case-insensitive Final Sale &amp; category exclusions.
+            </p>
+            <ul class="check-list">
+              <li>Exact integer-cent <code>BigInt</code> half-up rounding (<code>src/core/money.ts</code>)</li>
+              <li>Bonus store credit strictly on eligible merchandise (never shipping)</li>
+              <li>Live variant inventory checks &amp; auto upsell/downgrade diffs</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>2. Multi-Tenant SQLite WAL Ledger</h3>
+            <p>
+              Executes RMA validation, returnable quantity ceilings, exchange inventory reservation, and gap-free
+              per-shop <code>RMA-YYYY-NNNNN</code> numbering inside atomic SQLite <code>BEGIN IMMEDIATE</code>
+              transactions.
+            </p>
+            <ul class="check-list">
+              <li>Verified by 15 adversarial multi-tenant isolation probes</li>
+              <li>Defeats 20x concurrent double-return HTTP &amp; dual-connection races</li>
+              <li>Constant-time HMAC anti-order-enumeration buyer lookup</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>3. Shopify App Store Hardening</h3>
+            <p>
+              Implements raw-body <code>X-Shopify-Hmac-Sha256</code> verification, mandatory Shopify App Proxy
+              <code>signature</code> validation on <code>/apps/returns</code>, GraphQL <code>ACTIVE</code> billing
+              confirmation, and zero-raw-PII GDPR compliance webhooks.
+            </p>
+            <ul class="check-list">
+              <li>Valid HMAC webhooks always return HTTP <code>200</code> (never <code>402</code>)</li>
+              <li>Strict <code>*.myshopify.com</code> SSRF domain allowlist</li>
+              <li>CWE-1236 CSV formula neutralization &amp; DOM-safe UIs (0 raw HTML sinks)</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card card-highlight card-spaced">
+          <h3>Quickstart: Self-Host &amp; Run All Suites Locally</h3>
+          <p>Requires Node.js <code>&gt;= 24.0.0</code>. Zero external database servers or C++ native toolchains required.</p>
+          <pre class="code-block"><code>git clone https://github.com/NGrey9/fairreturn.git
+cd fairreturn
+npm ci &amp;&amp; npm run typecheck &amp;&amp; npm run build &amp;&amp; npm test
+cp .env.example .env &amp;&amp; npm start</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shopify-plans">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Shopify Admin GraphQL Billing API · 0% Platform Rev-Share on First $1M</span>
+          <h2>Transparent Flat-Rate Shopify App Plans</h2>
+          <p>
+            Every tier unlocks real <strong>Delivery-Date Return Windows</strong>, <strong>Instant Size/Variant
+            Exchanges</strong>, and <strong>Bonus Store Credit</strong>&mdash;with zero per-return overage surprises
+            during peak holiday volume.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge badge-info">Free / Dev Sandbox</span>
+            <div class="price-tag tabular">$0 <span class="price-unit">/ month</span></div>
+            <p>Full delivery-date eligibility, Instant Exchange, and Bonus Store Credit for growing stores &amp; Shopify Dev Stores.</p>
+            <ul class="check-list">
+              <li>15 RMAs/month (unlimited on Shopify Dev Stores)</li>
+              <li>Real <code>deliveredAt</code> return window included</li>
+              <li>Branded self-service portal via App Proxy <code>/apps/returns</code></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-info">Starter · 14-Day Trial</span>
+            <div class="price-tag tabular">$19 <span class="price-unit">/ month</span></div>
+            <p>Flat-rate return retention for emerging DTC apparel, footwear, and lifestyle Shopify merchants.</p>
+            <ul class="check-list">
+              <li>150 RMAs/month with zero surprise overage fees</li>
+              <li>Instant Size/Variant Exchange + automatic upsell calculation</li>
+              <li>+5% / +10% / +15% Bonus Store Credit + restocking fee waivers</li>
+            </ul>
+          </article>
+
+          <article class="card card-highlight">
+            <span class="badge badge-pass">Pro Flat · Unlimited RMAs</span>
+            <div class="price-tag tabular">$49 <span class="price-unit">/ month</span></div>
+            <p>Unlimited monthly RMAs, multi-rule category/tag return windows, Keep-the-Item thresholds, and sanitized CSV export.</p>
+            <ul class="check-list">
+              <li>Unlimited RMAs (no holiday volume penalty)</li>
+              <li>Category &amp; tag-specific return window overrides</li>
+              <li>CWE-1236 protected CSV retention &amp; margin analytics export</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rollout">
+      <div class="container">
+        <div class="advisory-box">
+          <span class="eyebrow">VeriStack Studio · Shopify Brands &amp; Agency Rollouts</span>
+          <h2>Need a Managed FairReturn Rollout or Custom ERP / 3PL Wiring?</h2>
+          <p>
+            FairReturn is 100% open-source under MIT. For Shopify Plus brands, multi-store groups, and e-commerce
+            agencies that want hardened production deployment, automated carrier shipping label APIs, or custom
+            warehouse/ERP return webhooks, VeriStack Studio offers fixed-scope engineering engagements:
+          </p>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Return Funnel Audit &amp; Custom Portal Setup</h3>
+              <p>Fixed-scope deployment of FairReturn on your dedicated infrastructure with custom storefront App Proxy branding, delivery-date rules, and retention KPI tracking.</p>
+              <ul class="check-list">
+                <li>Production HTTPS webhook &amp; App Proxy HMAC configuration</li>
+                <li>Custom category/tag return policies &amp; Final Sale rules</li>
+                <li>Verification against live Shopify Dev &amp; Staging orders</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>Enterprise / Agency Multi-Store &amp; 3PL Integration</h3>
+              <p>End-to-end integration with carrier label providers (EasyPost / Shippo), 3PL warehouse receiving webhooks, and Shopify Plus multi-brand return portals.</p>
+              <ul class="check-list">
+                <li>Automated return label generation &amp; scan-based status transitions</li>
+                <li>ERP / accounting export mapping &amp; operational runbooks</li>
+                <li>Direct maintainer engineering handover &amp; support SLA</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cta-row cta-row-top">
+            <a class="btn btn-primary" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">
+              Request Managed Rollout (VeriStack Studio)
+            </a>
+            <a class="btn btn-secondary" href="mailto:nguyennhanqng123@gmail.com?subject=%5BFairReturn%20Managed%20Rollout%5D">
+              Email nguyennhanqng123@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card">
+            <h3>Shopify App Store Trust &amp; Legal Documentation</h3>
+            <p>Complete public compliance pages for Shopify merchants, Data Protection Officers, and Shopify App Review:</p>
+            <ul class="check-list">
+              <li><a href="./privacy.html">Privacy Policy (Shopify Protected Customer Data &amp; GDPR)</a></li>
+              <li><a href="./terms.html">Terms of Service &amp; EULA (MIT + Shopify Billing)</a></li>
+              <li><a href="./support.html">Support Channels &amp; Response SLA</a></li>
+              <li><a href="https://github.com/NGrey9/fairreturn/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security Policy &amp; Disclosure SLA (SECURITY.md)</a></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Maintainer &amp; AI-Assisted Development Transparency</h3>
+            <p>
+              FairReturn is architected and maintained by <strong>Nguyen Thanh Nhan (<code>NGrey9</code>)</strong>
+              at <a href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+              under direct human engineering oversight using AI-assisted software development tools. Every monetary
+              formula, multi-tenant isolation boundary, Shopify HMAC/App Proxy/Billing check, and GDPR redaction
+              invariant is verified by automated tests in CI.
+            </p>
+            <p>
+              Licensed under the <strong>MIT License</strong>. Contact:
+              <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> · VeriStack Studio · MIT License</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html">Support</a>
+        <a href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

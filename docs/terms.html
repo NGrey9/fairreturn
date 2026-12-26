@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service &amp; EULA — FairReturn (VeriStack Studio)</title>
+  <meta name="description" content="Terms of Service and End-User License Agreement for FairReturn on Shopify App Store, MIT open-source self-hosted deployments, and the client-side Margin Retention Calculator.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="26" height="26">
+        </span>
+        <span class="brand-text">
+          <span>Fair<span class="brand-accent">Return</span></span>
+          <span class="brand-sub">Shopify Returns · Instant Exchange · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Legal Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./index.html">Calculator</a></li>
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./terms.html" aria-current="page">Terms</a></li>
+          <li><a href="./support.html">Support</a></li>
+          <li><a class="btn btn-secondary btn-sm" href="./index.html">Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Effective Date: December 26, 2026 · MIT Open-Core &amp; Shopify App Terms</span>
+        <h1>Terms of Service &amp; EULA</h1>
+        <p class="hero-lead">
+          Terms governing use of <strong>FairReturn</strong>, its Shopify Embedded Admin &amp; Storefront App Proxy
+          Return Portal, and the browser-based Return-to-Exchange Margin Calculator provided by
+          <strong>Nguyen Thanh Nhan (NGrey9 / VeriStack Studio)</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container">
+        <article class="legal-card">
+          <h2>1. Dual-Distribution Licensing Clarity</h2>
+          <p>
+            FairReturn provides delivery-date return eligibility evaluation, instant size/variant exchange calculation,
+            bonus store credit incentives, multi-tenant RMA state-machine tracking, and sanitized CSV analytics export.
+          </p>
+          <ul>
+            <li><strong>Open-Source Self-Hosted Deployments (MIT License):</strong> The complete source code published at <a href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/fairreturn</a> is licensed under the <strong>MIT License</strong>. Nothing in these Terms restricts your rights under the MIT License when self-hosting, auditing, or modifying the software.</li>
+            <li><strong>Shopify App Store Subscriptions:</strong> Where installed as a managed app via the Shopify App Store, recurring subscriptions (Free, Starter $19/month with 14-day trial, Pro Flat $49/month with 14-day trial) are billed strictly through Shopify's Admin GraphQL Billing API and are additionally governed by Shopify's Terms of Service.</li>
+          </ul>
+
+          <h2>2. Flat-Rate Quota &amp; Billing Policy</h2>
+          <p>
+            On managed Shopify App Store subscriptions, cancelled RMAs (<code>CANCELLED</code>) do not consume monthly
+            plan allowances, and Shopify Development / Partner Sandbox stores receive unlimited testing on the Free
+            tier. Paid plan activation occurs strictly after merchant confirmation in Shopify Admin and server-side
+            GraphQL verification that <code>AppSubscription.status === 'ACTIVE'</code>. You may downgrade or uninstall
+            FairReturn at any time from your Shopify Admin.
+          </p>
+
+          <h2>3. Merchant Policy &amp; Consumer Law Responsibility</h2>
+          <p>
+            FairReturn is returns workflow and revenue-retention software. <strong>VeriStack Studio is not a law firm
+            and does not provide consumer-protection or tax advice.</strong>
+          </p>
+          <ul>
+            <li>Merchants remain solely responsible for configuring return windows, Final Sale tag exclusions, excluded product categories, restocking fee percentages, and bonus store credit terms in compliance with applicable consumer protection laws (including EU 14-day statutory withdrawal rights, UK Consumer Contracts Regulations, and US state disclosure rules).</li>
+            <li>The browser-based Return-to-Exchange &amp; Bonus Store Credit Margin Calculator provides deterministic mathematical projections based strictly on user-supplied assumptions; actual store exchange conversion rates, return rates, and gross margins will vary.</li>
+          </ul>
+
+          <h2>4. Acceptable Use &amp; Self-Hosted Security</h2>
+          <p>
+            When operating a self-hosted deployment, you are responsible for keeping Shopify Webhook HMAC verification
+            and App Proxy signature validation enabled with strong production secrets, deploying behind TLS/HTTPS, and
+            maintaining regular backups of your SQLite WAL database volume.
+          </p>
+
+          <h2>5. Managed Rollout &amp; Agency Engineering Engagements</h2>
+          <p>
+            Fixed-scope return portal deployments, carrier label integrations, and custom Shopify Plus/ERP engagements
+            requested through <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+            are governed by their separate written Statement of Work (SOW).
+          </p>
+
+          <h2>6. Warranty Disclaimer &amp; Limitation of Liability</h2>
+          <p>
+            THE SOFTWARE, BROWSER MARGIN CALCULATOR, AND DOCUMENTATION ARE PROVIDED <strong>"AS IS"</strong>, WITHOUT
+            WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+            FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW,
+            THE TOTAL AGGREGATE LIABILITY OF NGUYEN THANH NHAN / VERISTACK STUDIO ARISING OUT OF OR RELATING TO
+            FAIRRETURN SHALL NOT EXCEED THE FEES ACTUALLY PAID BY YOU FOR THE APP DURING THE TWELVE (12) MONTHS
+            IMMEDIATELY PRECEDING THE CLAIM (OR USD $0 FOR FREE, BROWSER CALCULATOR, OR SELF-HOSTED MIT USAGE).
+          </p>
+
+          <h2>7. AI-Assisted Engineering Transparency</h2>
+          <p>
+            FairReturn is architected and maintained under direct human oversight by Nguyen Thanh Nhan
+            (<code>NGrey9</code>) using AI-assisted software engineering tools and continuously verified by automated
+            rules-engine, resolution-engine, SQLite WAL concurrency, CSV formula injection, Shopify E2E, and 15
+            adversarial multi-tenant isolation test suites.
+          </p>
+
+          <h2>8. Updates &amp; Contact</h2>
+          <p>
+            Material updates to these Terms are published on this page with an updated effective date and recorded in
+            Git commit history. Contact:
+          </p>
+          <p>
+            <strong>Nguyen Thanh Nhan (NGrey9) &mdash; VeriStack Studio</strong><br>
+            Email: <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a><br>
+            Repository: <a href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/fairreturn</a><br>
+            Studio Contact: <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> · VeriStack Studio · MIT License</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html">Support</a>
+        <a href="https://github.com/NGrey9/fairreturn" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
